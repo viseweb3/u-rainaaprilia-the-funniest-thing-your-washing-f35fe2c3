@@ -20,6 +20,9 @@ if (LINE.length < 1 || LINE.length > 280) {
 if (!LINE.trim()) {
   throw new Error("line must not be only whitespace");
 }
+if (LINE.includes("\n") || LINE.includes("\r")) {
+  throw new Error("line must be a single line");
+}
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", LINE, "utf8");
